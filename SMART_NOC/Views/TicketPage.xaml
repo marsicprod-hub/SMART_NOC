@@ -1,0 +1,124 @@
+<Page
+    x:Class="SMART_NOC.Views.TicketPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SMART_NOC.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    NavigationCacheMode="Required"
+    Background="{StaticResource NeonDeepSpaceBackground}">
+
+    <Grid>
+        <!-- ?? ENHANCED TAB VIEW WITH MODERN STYLING -->
+        <TabView x:Name="TicketTabView"
+                 AddTabButtonClick="TicketTabView_AddTabButtonClick"
+                 TabCloseRequested="TicketTabView_TabCloseRequested"
+                 IsAddTabButtonVisible="True"
+                 Visibility="Collapsed"
+                 Margin="0"
+                 TabWidthMode="Compact">
+            <TabView.Resources>
+                <SolidColorBrush x:Key="TabViewSelectedItemForeground" Color="#00B4FF"/>
+                <SolidColorBrush x:Key="TabViewItemForeground" Color="#E2E8F0"/>
+            </TabView.Resources>
+            <TabView.TabItems>
+            </TabView.TabItems>
+        </TabView>
+
+        <!-- ?? PREMIUM EMPTY STATE WITH GLASSMORPHISM -->
+        <Grid x:Name="EmptyStatePanel" Visibility="Visible"
+              HorizontalAlignment="Center" VerticalAlignment="Center"
+              Padding="40">
+
+            <StackPanel Spacing="40" HorizontalAlignment="Center" MaxWidth="520">
+
+                <!-- ?? ENHANCED ICON SECTION -->
+                <Grid HorizontalAlignment="Center">
+                    <!-- Outer glow circle -->
+                    <Ellipse Width="160" Height="160" Fill="#00B4FF" Opacity="0.08">
+                        <Ellipse.RenderTransform>
+                            <CompositeTransform/>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                    <!-- Middle glow circle -->
+                    <Ellipse Width="120" Height="120" Fill="#00B4FF" Opacity="0.12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <!-- Main icon -->
+                    <FontIcon Glyph="&#xE7C3;" FontSize="96" Foreground="#00B4FF" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.9"/>
+                </Grid>
+
+                <!-- ?? ENHANCED TEXT SECTION -->
+                <StackPanel Spacing="16" HorizontalAlignment="Center">
+                    <TextBlock Text="COMMAND CENTER READY"
+                               FontSize="32" FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Foreground="White" 
+                               CharacterSpacing="80" 
+                               FontFamily="{StaticResource InterBold}"/>
+
+                    <TextBlock Text="No active ticket operations at this moment"
+                               FontSize="15"
+                               HorizontalAlignment="Center"
+                               Foreground="#E2E8F0" 
+                               Opacity="0.8" 
+                               MaxWidth="420" 
+                               TextAlignment="Center"
+                               TextWrapping="WrapWholeWords"
+                               LineHeight="24"/>
+
+                    <TextBlock Text="Initialize a new ticket to begin managing incidents and tracking network issues"
+                               FontSize="12"
+                               HorizontalAlignment="Center"
+                               Foreground="#94A3B8" 
+                               MaxWidth="420" 
+                               TextAlignment="Center"
+                               TextWrapping="WrapWholeWords"
+                               LineHeight="20"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <!-- ?? ACTION BUTTONS -->
+                <StackPanel Orientation="Vertical" Spacing="12" HorizontalAlignment="Center">
+                    <Button x:Name="BtnCreateNew"
+                            Click="BtnCreateNew_Click"
+                            Style="{StaticResource AccentButtonStyle}"
+                            HorizontalAlignment="Center"
+                            Padding="36,14"
+                            CornerRadius="10"
+                            FontSize="14"
+                            FontWeight="Bold">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <FontIcon Glyph="&#xE109;" FontSize="16"/>
+                            <TextBlock Text="Initialize New Ticket"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- ?? SECONDARY ACTION -->
+                    <Button Click="BtnViewHistory_Click"
+                            Style="{StaticResource SubtletyButtonStyle}"
+                            HorizontalAlignment="Center"
+                            Padding="36,12"
+                            CornerRadius="8"
+                            FontSize="13">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon Glyph="&#xE81C;" FontSize="14"/>
+                            <TextBlock Text="View History"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- ?? INFO SECTION -->
+                <Border Padding="20" CornerRadius="12" Background="#0D1B2A" BorderBrush="#30B4FF" BorderThickness="1" HorizontalAlignment="Center" MaxWidth="400">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <FontIcon Glyph="&#xE946;" Foreground="#00B4FF" FontSize="16" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                            <TextBlock Text="Quick Tips" FontSize="12" FontWeight="Bold" Foreground="#00B4FF" VerticalAlignment="Top"/>
+                        </StackPanel>
+                        <TextBlock Text="• Drag and drop .msg files to auto-parse emails&#x0A;• Use AI to scan images for incident details&#x0A;• Create templates for faster ticket creation" 
+                                   FontSize="11" Foreground="#E2E8F0" LineHeight="18" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
